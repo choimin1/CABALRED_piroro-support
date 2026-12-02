@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CABAL RED | 피로로의 서포트 역기획서</title>
+<style>
+:root{
+  --bg:#0e1014; --bg2:#141821; --panel:#181c24; --panel2:#1d222d; --line:#303544;
+  --red:#ef4e5d; --red2:#ff737f; --red3:#7f2430; --text:#edf0f6; --muted:#a8aebd;
+  --side:274px; --heroH:min(88vh,860px); --shadow:0 18px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#0c0e12 0%,#11141b 100%);color:var(--text);font:15px/1.8 Pretendard,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;padding-left:var(--side)}
+a{text-decoration:none;color:#ff98a1}
+img{max-width:100%;display:block}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--side);background:linear-gradient(180deg,#111319 0%,#151821 100%);border-right:1px solid #2f3340;padding:26px 18px 18px;z-index:30;display:flex;flex-direction:column}
+.brand{display:block;color:#fff;font-weight:900;letter-spacing:2px;font-size:23px;line-height:1.25;padding:6px 12px 12px}
+.brand small{display:block;color:var(--red);font-size:11px;letter-spacing:3px;margin-bottom:8px}
+.side-note{padding:0 12px 16px;color:#99a0af;font-size:12px;line-height:1.6;border-bottom:1px solid #2b2f3a;margin-bottom:14px}
+.side-scroll{overflow:auto;padding-right:4px}
+.side-scroll::-webkit-scrollbar{width:8px}.side-scroll::-webkit-scrollbar-thumb{background:#2c3140;border-radius:20px}
+.side-nav{display:grid;gap:8px}
+.side-nav a{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:12px;border:1px solid transparent;color:#bbc0cb;font-size:13px;line-height:1.45;transition:.18s ease}
+.side-nav a:hover{background:#1c2029;border-color:#343847;color:#fff;transform:translateX(2px)}
+.side-nav a.active{background:linear-gradient(90deg,rgba(239,78,93,.18),rgba(239,78,93,.05));border-color:#76404a;color:#fff;box-shadow:inset 3px 0 0 var(--red)}
+.side-nav b{min-width:26px;color:var(--red);font-size:11px;letter-spacing:1px;margin-top:1px}
+.side-footer{margin-top:auto;padding:14px 12px 0;border-top:1px solid #2b2f3a;color:#7f8798;font-size:11px;line-height:1.6}
+.hero{min-height:var(--heroH);display:grid;grid-template-columns:minmax(420px,1.1fr) minmax(320px,.9fr);gap:24px;align-items:center;padding:72px 54px 50px;background:radial-gradient(circle at 75% 26%, rgba(239,78,93,.28), transparent 32%),linear-gradient(112deg,#11141a 35%,#2a141b 100%);border-bottom:1px solid #2c303b;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 40%,rgba(255,255,255,.02));pointer-events:none}
+.eyebrow{font-size:12px;letter-spacing:3px;color:var(--red);font-weight:800;margin-bottom:20px}
+.hero h1{font-size:clamp(44px,5vw,74px);line-height:1.12;margin:0 0 18px;font-weight:900;letter-spacing:-1px}
+.hero h1 span{color:var(--red)}
+.sub{font-size:18px;color:#c4cada;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 16px;margin:28px 0 30px;font-size:13px;color:#dbe0eb}
+.meta span{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:12px;border:1px solid #444a5c;background:#1e222c;color:#fff;font-weight:700;transition:.18s ease;box-shadow:var(--shadow)}
+.btn.primary{background:linear-gradient(180deg,#ef4e5d,#c63b49);border-color:#ef6673}
+.btn:hover{transform:translateY(-2px)}
+.hero-card{position:relative;justify-self:end;width:min(520px,100%);height:min(580px,72vh);display:flex;align-items:end;justify-content:center}
+.hero-glow{position:absolute;inset:auto 0 12% 5%;height:55%;border-radius:999px;background:radial-gradient(circle at center, rgba(239,78,93,.34), rgba(239,78,93,.12) 35%, transparent 70%);filter:blur(20px)}
+.hero-panel{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.07);border-radius:26px;backdrop-filter:blur(6px);box-shadow:var(--shadow)}
+.hero-panel:before{content:'';position:absolute;inset:14px;border:1px solid rgba(239,78,93,.22);border-radius:18px;pointer-events:none}
+.hero-image{position:relative;max-height:88%;max-width:86%;object-fit:contain;filter:drop-shadow(0 26px 40px rgba(0,0,0,.42))}
+.hero-caption{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#cfd4de}
+.hero-caption div{padding:10px 12px;background:rgba(9,10,13,.45);border:1px solid rgba(255,255,255,.08);border-radius:12px}
+main{padding:0 54px 70px;max-width:1500px}
+section{padding:62px 0;border-bottom:1px solid #2a2e39;scroll-margin-top:24px}
+.section-top{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}
+.section-kicker{font-size:12px;letter-spacing:3px;color:var(--red);font-weight:800}
+h2{font-size:34px;line-height:1.24;margin:8px 0 10px;letter-spacing:-.4px}
+h3{font-size:20px;margin:24px 0 10px} p{margin:10px 0 16px}
+.lead{font-size:17px;color:#d5dae3;max-width:980px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.panel{background:linear-gradient(180deg,#171b23,#161a22);border:1px solid #313645;border-top:2px solid #b13d4c;border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.panel h3,.panel h4{margin:0 0 10px}.panel h4{font-size:15px;color:#fff}
+.note{border:1px solid #5d2831;border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(239,78,93,.13),rgba(239,78,93,.04));padding:16px 18px;border-radius:14px;color:#e8d8dd;margin:22px 0}
+.tag{display:inline-block;font-size:11px;letter-spacing:1px;color:#ffd3d7;background:#402129;border:1px solid #6a313a;padding:3px 8px;border-radius:999px;margin-right:6px;margin-bottom:6px}
+.tablewrap{overflow:auto;border-radius:16px;border:1px solid #303544;box-shadow:var(--shadow);margin:16px 0}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:14px} th,td{padding:14px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #303544} th{background:#242833;color:#ffd2d6;font-size:13px} td{background:#171b23} tr:nth-child(even) td{background:#1b2029}
+.flow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 20px}.flow b{padding:12px 16px;border-radius:12px;min-width:120px;text-align:center;background:#1c2028;border:1px solid #3b4150;flex:1}.arrow{color:var(--red);font-size:24px;font-weight:900}
+.small{font-size:12px;color:var(--muted)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:16px}.kpi .panel{padding:18px}.metric{font-size:28px;font-weight:900;color:#ff9ca5;line-height:1.1;margin-top:8px}
+.prototype{background:linear-gradient(180deg,#171b23,#12161d);border:1px solid #34394a;border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:16px}.controls label{display:grid;gap:6px;font-size:12px;color:#acb2bf;min-width:180px}select,input,button{font:inherit}select,input{background:#212631;color:#fff;border:1px solid #484f61;border-radius:12px;padding:11px 12px}button{padding:11px 14px;border-radius:12px;border:1px solid #585f73;background:#272c37;color:#fff;font-weight:700;cursor:pointer}button:hover,button.active{background:#6c2732;border-color:#ef4e5d}
+.proto-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:16px}
+.list-card{background:#151920;border:1px solid #2f3442;border-radius:16px;padding:16px}.route-item{padding:13px 14px;border:1px solid #363c4c;border-radius:12px;background:#1a1f28;margin-bottom:10px}.route-item:last-child{margin-bottom:0}.route-item strong{display:block;color:#fff}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#3c2026;color:#ffd4d8;border:1px solid #6a343b;font-size:11px;margin-top:6px}
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.summary-box{background:#1b2029;border:1px solid #363c4c;border-radius:14px;padding:16px}.summary-box b{display:block;color:#b6bcc9;font-size:12px;margin-bottom:6px}.summary-box span{font-size:24px;font-weight:900;color:#fff}
+.callout{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:linear-gradient(90deg,rgba(239,78,93,.12),rgba(239,78,93,.04));border:1px solid #5e2d36;border-radius:18px;padding:20px;margin-top:18px}
+.callout strong{font-size:22px;color:#fff}.callout .highlight{color:#ff838f}
+.checklist li{margin:6px 0}
+.conclusion{padding:28px;border-radius:24px;background:linear-gradient(135deg,rgba(239,78,93,.24),rgba(239,78,93,.08) 45%,rgba(255,255,255,.03));border:1px solid #6d313a;box-shadow:var(--shadow)}
+.conclusion .label{display:inline-block;font-size:16px;font-weight:900;letter-spacing:2px;color:#fff;background:linear-gradient(180deg,#ef4e5d,#c93c4a);padding:9px 14px;border-radius:999px;margin-bottom:18px}
+.conclusion h3{font-size:34px;line-height:1.3;margin:0 0 12px}.conclusion h3 span{color:#ff909a}.conclusion p{font-size:18px;color:#eef1f6;max-width:1050px}.conclusion ul{font-size:17px;color:#f0f2f7}
+footer{padding:28px 54px 40px;color:#9ea4b2;font-size:12px;border-top:1px solid #2a2e39}
+.mobile-top{display:none}
+@media (max-width:1200px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:56px}.hero-card{justify-self:center;width:min(460px,100%);height:440px}.proto-grid{grid-template-columns:1fr}}
+@media (max-width:900px){:root{--side:0}body{padding-left:0}.sidebar{display:none}.mobile-top{display:flex;position:sticky;top:0;z-index:25;justify-content:space-between;align-items:center;padding:12px 16px;background:#13161df0;border-bottom:1px solid #2f3340;backdrop-filter:blur(8px)}.mobile-top a{color:#fff;font-weight:800;letter-spacing:1px}main{padding:0 20px 54px}.hero{padding:46px 20px 36px}.section-top{display:block}.summary-grid{grid-template-columns:1fr 1fr}.callout{grid-template-columns:1fr}.tablewrap{margin-left:-2px;margin-right:-2px}}
+@media (max-width:560px){.hero h1{font-size:42px}.sub{font-size:16px}.meta{font-size:12px}.summary-grid{grid-template-columns:1fr}.hero-card{height:360px}.controls label{min-width:100%}}
+@media print{body{padding-left:0;background:#fff;color:#111;font-size:11pt}.sidebar,.mobile-top,.hero-actions{display:none}.hero{display:block;background:#f5f5f5;min-height:auto;padding:30px}main{padding:0 22px}.panel,.prototype,.conclusion,.note,.summary-box,.route-item,.list-card{background:#fff !important;color:#222 !important;border-color:#bbb !important;box-shadow:none}.hero-panel,.hero-glow{display:none}.hero-card{height:auto}.hero-image{max-height:260px}.side-nav a.active,.side-nav a,.btn{background:#fff;color:#222}.conclusion .label{background:#eee;color:#333}}
+</style>
+</head>
+<body>
+<div class="mobile-top"><a href="#top">CABAL RED / 02</a><a href="#s12">결론</a></div>
+<aside class="sidebar">
+  <a class="brand" href="#top"><small>CABAL RED / SYSTEM REVERSE DESIGN / 02</small>피로로의 서포트<br>시스템 역기획서</a>
+  <div class="side-note">반복 콘텐츠 자동화 시스템의 설계 의도, 운영 가치, 예외 처리 구조, 개선안을 분석한 개인 포트폴리오 문서.</div>
+  <div class="side-scroll">
+    <nav class="side-nav" id="sideNav">
+      <a href="#top"><b>00</b><span>표지 / 첫 화면</span></a>
+      <a href="#s1"><b>01</b><span>프로젝트 개요</span></a>
+      <a href="#s2"><b>02</b><span>시스템 정의 및 역할</span></a>
+      <a href="#s3"><b>03</b><span>상세 이용 규칙</span></a>
+      <a href="#s4"><b>04</b><span>UI 및 이용 프로세스</span></a>
+      <a href="#s5"><b>05</b><span>역기획 데이터 구조</span></a>
+      <a href="#s6"><b>06</b><span>설계 의도 분석</span></a>
+      <a href="#s7"><b>07</b><span>기존 기대효과</span></a>
+      <a href="#s8"><b>08</b><span>문제점 및 검증 가설</span></a>
+      <a href="#s9"><b>09</b><span>개선안</span></a>
+      <a href="#s10"><b>10</b><span>개선 UI 프로토타입</span></a>
+      <a href="#s11"><b>11</b><span>예외 처리 및 QA</span></a>
+      <a href="#s12"><b>12</b><span>결론 및 검증 계획</span></a>
+      <a href="#sources"><b>13</b><span>출처</span></a>
+    </nav>
+  </div>
+  <div class="side-footer">최종 목표: 시스템 기획 · 자동화 로직 · 성장 효율 분석 · 예외 처리 설계 역량 제시</div>
+</aside>
+
+<header class="hero" id="top">
+  <div>
+    <div class="eyebrow">CABAL RED / SYSTEM REVERSE DESIGN / 02</div>
+    <h1>피로로의 서포트<br><span>시스템 역기획서</span></h1>
+    <p class="sub">반복 콘텐츠 자동화 구조와 성장 효율을 분석하고, <strong>목표 기반 자동 성장 플래너 + 성장 리포트</strong> 개선안을 제안한다.</p>
+    <div class="meta">
+      <span>VER 1.0 · 2026.12.02</span>
+      <span>작성자 최민</span>
+      <span>개인 포트폴리오 · 비공식 분석</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#s1">문서 읽기 시작</a>
+      <a class="btn" href="#s10">개선 프로토타입 보기</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-glow"></div>
+    <div class="hero-panel"></div>
+    <img class="hero-image" src="piroro-main.png" alt="피로로 NPC">
+    <div class="hero-caption">
+      <div><strong>핵심 키워드</strong><br>자동화 · 반복 피로도 완화 · 성장 효율</div>
+      <div><strong>분석 범위</strong><br>피로로의 서포트 중심 / 오프라인 모드는 연계 맥락만 다룸</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="s1">
+    <div class="section-top"><div><div class="section-kicker">01 / OVERVIEW</div><h2>프로젝트 개요</h2></div></div>
+    <p class="lead">피로로의 서포트는 카발 RED의 반복 사냥과 일일 콘텐츠 수행 부담을 줄이기 위해 도입된 자동 진행 시스템이다. 본 문서는 해당 시스템의 규칙과 흐름을 재구성하고, 자동화 구조가 성장 체감과 플레이 동기에 미치는 영향을 분석한 뒤 개선안을 제안한다.</p>
+    <div class="grid three">
+      <div class="panel"><h3>분석 목표</h3><p>반복 콘텐츠 자동화가 유저 경험과 성장 효율에 어떤 가치를 제공하는지 파악하고, 자동화 이후의 관리 부담을 줄이는 개선 방향을 도출한다.</p></div>
+      <div class="panel"><h3>분석 범위</h3><p>피로로의 서포트 기능, 던전/어비스 자동 진행, 지정 위치 사냥, 배율 사용, 예외 처리 및 결과 인식 문제를 중심으로 다룬다.</p></div>
+      <div class="panel"><h3>근거 구분</h3><p>공식 공지 확인 사항 / 초반 단계 직접 플레이 관찰 / 설계 의도 추론 / 신규 제안으로 구분한다.</p></div>
+    </div>
+    <p class="note">초반 단계 직접 플레이에서는 자동 이동·자동 사냥이 기본 베이스로 잘 마련되어 있다는 점을 확인했다. 다만 피로로의 서포트 전체 규칙과 운영 맥락은 공식 자료 기반으로 정리했으며, 일부 세부 제한은 최신 인게임 검증이 추가로 필요하다.</p>
+  </section>
+
+  <section id="s2">
+    <div class="section-kicker">02 / SYSTEM ROLE</div>
+    <h2>시스템 정의 및 역할</h2>
+    <div class="flow"><b>콘텐츠 선택</b><span class="arrow">›</span><b>자동 진행 설정</b><span class="arrow">›</span><b>던전 / 어비스 / 사냥 수행</b><span class="arrow">›</span><b>보상 획득</b><span class="arrow">›</span><b>성장</b></div>
+    <p>피로로의 서포트는 유저가 직접 반복 조작하지 않아도 설정한 콘텐츠를 순차적으로 수행하게 만드는 시스템이다. 카발 RED의 핵심 성장 루프인 사냥 · 일일 콘텐츠 · 재화 파밍을 시간 효율 중심으로 재구성하는 역할을 가진다.</p>
+    <div class="grid">
+      <div class="panel"><h3>반복 피로도 완화</h3><p>이동, 입장, 반복 클리어, 사냥터 체류와 같은 반복 행동을 자동화하여 조작 피로를 낮춘다.</p></div>
+      <div class="panel"><h3>성장 기회 확보</h3><p>접속 시간이 짧은 유저도 콘텐츠를 소화하여 경험치, Alz, 재료, 장비를 확보할 수 있다.</p></div>
+      <div class="panel"><h3>재화 소비처 제공</h3><p>던전 배율 기능을 통해 추가 시간을 줄이는 대신 Alz를 소비하도록 설계되어 경제적 싱크의 성격도 가진다.</p></div>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="section-kicker">03 / RULES</div>
+    <h2>상세 이용 규칙</h2>
+    <div class="tablewrap"><table>
+      <tr><th>항목</th><th>확인된 규칙</th><th>비고</th></tr>
+      <tr><td>지원 대상</td><td>설정된 던전, 어비스, 지정 위치 사냥을 자동으로 수행</td><td>공식 공지 기준</td></tr>
+      <tr><td>배율 기능</td><td>남은 횟수에 해당하는 보상을 한 번의 클리어로 획득 가능</td><td>Alz 소비 발생</td></tr>
+      <tr><td>진행 순서</td><td>유저가 설정한 순서대로 수행하며 업데이트를 통해 순서 변경 개선 이력 존재</td><td>세부 우선순위 UI 확인 필요</td></tr>
+      <tr><td>중단 조건</td><td>인벤토리 포화, 무게 150% 이상 등 일부 조건에서 진행 제한 또는 중단</td><td>공식 수정 이력 존재</td></tr>
+      <tr><td>사냥</td><td>지정 위치 자동 사냥을 포함하며 반복 파밍과 연계</td><td>사망·물약·자리 경쟁은 상황 변수</td></tr>
+      <tr><td>결과 인식</td><td>자동으로 수행되지만 유저가 실제로 무엇을 얼마나 얻었는지 즉시 체감하기 어려울 수 있음</td><td>본 문서의 핵심 문제 가설</td></tr>
+    </table></div>
+    <h3>확인된 시스템 핵심 포인트</h3>
+    <div class="grid two">
+      <div class="panel"><h4>자동 진행</h4><p>단순 자동 사냥을 넘어 여러 콘텐츠를 묶어 처리하는 “일정 관리형 자동화” 시스템에 가깝다.</p></div>
+      <div class="panel"><h4>시간 단축 + 재화 소비</h4><p>배율 사용으로 시간 절약의 가치를 제공하되 Alz를 함께 소모시켜 성장 편의와 경제 밸런스를 연결한다.</p></div>
+    </div>
+  </section>
+
+  <section id="s4">
+    <div class="section-kicker">04 / UX FLOW</div>
+    <h2>UI 및 이용 프로세스</h2>
+    <div class="flow"><b>피로로의 서포트 진입</b><span class="arrow">›</span><b>콘텐츠 선택</b><span class="arrow">›</span><b>배율 / 순서 / 사냥 설정</b><span class="arrow">›</span><b>자동 진행</b><span class="arrow">›</span><b>결과 확인</b></div>
+    <p>현재 시스템은 <strong>수행을 자동화하는 데 집중</strong>되어 있다. 반면 유저의 의사결정 관점에서 보면 “무엇을 우선 자동화해야 하는지”와 “결과가 얼마나 효율적이었는지”에 대한 가시성이 비교적 약할 가능성이 있다.</p>
+    <div class="grid two">
+      <div class="panel"><h3>현재 UX의 장점</h3><ul><li>콘텐츠를 직접 반복하지 않아도 됨</li><li>시간 부족 유저에게 친화적</li><li>자동 이동·사냥과 자연스럽게 연결</li></ul></div>
+      <div class="panel"><h3>현재 UX의 한계</h3><ul><li>성장 목표와 자동화 설정이 분리됨</li><li>콘텐츠 간 효율 차이를 파악하기 어려움</li><li>진행 실패 시 유저 개입 포인트가 불명확할 수 있음</li></ul></div>
+    </div>
+  </section>
+
+  <section id="s5">
+    <div class="section-kicker">05 / DATA MODEL</div>
+    <h2>역기획 데이터 구조</h2>
+    <p class="lead">피로로의 서포트는 단순 버튼 기능이 아니라 <strong>콘텐츠 큐 / 조건 검사 / 소비 자원 / 결과 로그</strong>가 결합된 시스템으로 보는 것이 적절하다.</p>
+    <div class="tablewrap"><table>
+      <tr><th>테이블</th><th>주요 필드</th><th>설명</th></tr>
+      <tr><td>SupportQueue</td><td>queue_id, content_type, target_id, order_index, use_multiplier, expected_time</td><td>자동 진행 대상과 순서를 저장</td></tr>
+      <tr><td>SupportCondition</td><td>condition_id, inventory_limit, weight_limit, death_rule, alz_limit</td><td>중단 또는 대체 행동을 결정하는 조건값</td></tr>
+      <tr><td>SupportGoalPreset</td><td>preset_id, goal_type, priority_weights, recommended_contents</td><td>개선안에서 사용하는 목표 기반 추천 프리셋</td></tr>
+      <tr><td>SupportResultLog</td><td>log_id, run_time, alz_gain, alz_cost, exp_gain, item_gain, fail_count</td><td>자동 진행 결과를 기록하는 로그 데이터</td></tr>
+      <tr><td>SupportFallbackRule</td><td>rule_id, fail_type, fallback_action, next_content_id</td><td>실패 시 대체 경로를 지정하는 개선안용 구조</td></tr>
+    </table></div>
+    <p class="small">실제 테이블명은 추정 기반이며, 시스템 설계 관점에서 재구성한 논리 데이터 모델이다.</p>
+  </section>
+
+  <section id="s6">
+    <div class="section-kicker">06 / DESIGN INTENT</div>
+    <h2>설계 의도 분석</h2>
+    <div class="grid two">
+      <div class="panel"><h3>① 반복 피로도 최소화</h3><p>카발 RED는 자동 사냥형 MMORPG 성격이 강하다. 피로로의 서포트는 일일 콘텐츠 반복 수행의 귀찮음을 줄여 장기 플레이를 유지하려는 의도로 해석된다.</p></div>
+      <div class="panel"><h3>② 라이트·직장인 유저 수용</h3><p>접속 시간을 길게 확보하기 어려운 유저도 게임의 기본 성장 루프에서 이탈하지 않도록 돕는 장치로 볼 수 있다.</p></div>
+      <div class="panel"><h3>③ 성장 접근성 보완</h3><p>강화·도감·유물·소환물 등 다층 성장 구조에서 필요한 재화를 반복 획득하게 만들어, 실제 성장 투자까지 이어지도록 한다.</p></div>
+      <div class="panel"><h3>④ 경제 시스템과의 연결</h3><p>배율에 Alz 소비를 붙여 편의성 제공이 곧 통화 소모처가 되도록 설계한 점은 운영 관점에서도 의미가 있다.</p></div>
+    </div>
+    <p class="note">위 설계 의도는 공식 문구라기보다 시스템 구조와 업데이트 방향을 바탕으로 한 기획적 추론이다. 단, 반복 콘텐츠 자동화와 시간 절약 가치 제공이라는 핵심 목적은 공개 자료와 업데이트 이력을 통해 상당 부분 정합적으로 읽힌다.</p>
+  </section>
+
+  <section id="s7">
+    <div class="section-kicker">07 / EXPECTED EFFECT</div>
+    <h2>기존 시스템의 기대효과</h2>
+    <div class="kpi">
+      <div class="panel"><h4>접속 유지</h4><div class="metric">↑</div><p>짧은 시간에도 할 일을 처리할 수 있어 일일 접속 부담을 완화.</p></div>
+      <div class="panel"><h4>콘텐츠 소화량</h4><div class="metric">↑</div><p>수동으로는 귀찮은 콘텐츠도 자동화 덕분에 소화 가능.</p></div>
+      <div class="panel"><h4>재화 순환</h4><div class="metric">↑</div><p>배율 사용과 소비 구조로 Alz 소모처 제공.</p></div>
+      <div class="panel"><h4>피로도</h4><div class="metric">↓</div><p>반복 조작, 이동, 재진입의 피로를 감소.</p></div>
+    </div>
+    <div class="grid two" style="margin-top:18px">
+      <div class="panel"><h3>유저 경험 측면</h3><ul><li>업무/일상과 병행 가능한 성장</li><li>반복 플레이에 대한 거부감 완화</li><li>장기 육성 게임의 루틴 유지</li></ul></div>
+      <div class="panel"><h3>운영 측면</h3><ul><li>일일 콘텐츠 참여율 증가 기대</li><li>편의성 만족도 향상</li><li>Alz 소비를 통한 통화 소모처 확보</li></ul></div>
+    </div>
+  </section>
+
+  <section id="s8">
+    <div class="section-kicker">08 / ISSUES</div>
+    <h2>문제점 및 검증 가설</h2>
+    <div class="grid two">
+      <div class="panel"><h3>문제 1. 목표와 자동화가 분리되어 있다</h3><p>현재는 유저가 어떤 성장을 원하든 직접 콘텐츠 순서를 판단해야 한다. 즉 “자동 수행”은 제공하지만 “무엇을 돌려야 효율적인가”는 여전히 유저가 해석해야 한다.</p></div>
+      <div class="panel"><h3>문제 2. 결과 체감이 약할 수 있다</h3><p>자동으로 끝난 뒤 획득 재화와 실제 성장이 얼마나 있었는지 명확히 보이지 않으면, 자동화를 사용해도 성취감이 약해질 수 있다.</p></div>
+      <div class="panel"><h3>문제 3. 실패 시 행동이 단절된다</h3><p>인벤토리 포화, 과도한 무게, 반복 사망 등 예외 상황에서 자동화가 멈출 경우, 유저는 다시 설정에 개입해야 한다.</p></div>
+      <div class="panel"><h3>문제 4. 효율 비교 정보가 부족하다</h3><p>동일 시간 대비 어떤 구성의 자동화가 더 많은 Alz·경험치·재료를 제공하는지 알기 어렵다. 자동화의 사용 여부보다 사용 품질이 문제다.</p></div>
+    </div>
+    <div class="callout">
+      <div><strong>핵심 검증 가설</strong><br>피로로의 서포트의 가치는 이미 충분하지만, <span class="highlight">자동 성장 계획과 결과 인식</span>을 강화하면 자동화의 만족도와 성장 체감이 함께 높아질 수 있다.</div>
+      <div class="tag">가설 기반</div>
+    </div>
+  </section>
+
+  <section id="s9">
+    <div class="section-kicker">09 / IMPROVEMENT</div>
+    <h2>개선안 상세 설계</h2>
+    <div class="grid two">
+      <div class="panel"><h3>개선안 A. 목표 기반 자동 성장 플래너</h3><p>유저가 <strong>Alz 우선 / 경험치 우선 / 강화 재료 우선 / 도감 우선</strong> 중 목표를 선택하면, 시스템이 추천 콘텐츠 순서와 배율 사용안을 제시한다.</p><ul><li>목표 유형 선택</li><li>가용 시간 입력</li><li>추천 콘텐츠 큐 자동 생성</li><li>예상 획득치 제공</li></ul></div>
+      <div class="panel"><h3>개선안 B. 자동 성장 결과 리포트</h3><p>자동 진행 종료 후 획득 Alz, 소비 Alz, 경험치 증가량, 획득 장비, 등록 가능한 도감 수, 실패 횟수를 한 화면에 제공한다.</p><ul><li>성장 체감 강화</li><li>사냥 효율 비교 가능</li><li>다음 행동 결정 지원</li></ul></div>
+      <div class="panel"><h3>개선안 C. 예외 상황 대체 경로</h3><p>반복 사망 시 낮은 효율의 대체 사냥터로 변경하거나, 특정 던전 실패 시 다음 콘텐츠로 넘어가는 규칙을 설정한다.</p><ul><li>중단 대신 대체 행동</li><li>실패가 루틴 전체를 끊지 않음</li></ul></div>
+      <div class="panel"><h3>개선안 D. 투자 대비 효율 비교 표시</h3><p>배율 사용에 따른 Alz 소비와 예상 보상을 함께 보여주어, 유저가 수동으로 판단하던 효율 문제를 UI에서 지원한다.</p><ul><li>예상 순수익 표시</li><li>시간당 가치 비교</li></ul></div>
+    </div>
+  </section>
+
+  <section id="s10">
+    <div class="section-kicker">10 / PROTOTYPE</div>
+    <h2>개선 UI 프로토타입</h2>
+    <div class="prototype">
+      <p class="lead">목표와 가용 시간을 기준으로 자동 성장 루트를 추천하는 예시 프로토타입이다. 실제 수치는 설명용 가상 데이터이며, 인터랙션은 기획 의도를 전달하기 위한 수준으로 구현했다.</p>
+      <div class="controls">
+        <label>오늘의 성장 목표
+          <select id="goalSelect">
+            <option value="alz">Alz 획득 우선</option>
+            <option value="exp">경험치 획득 우선</option>
+            <option value="material">강화 재료 우선</option>
+            <option value="codex">아이템 도감 우선</option>
+          </select>
+        </label>
+        <label>가용 시간
+          <select id="timeSelect">
+            <option value="60">1시간</option>
+            <option value="120" selected>2시간</option>
+            <option value="240">4시간</option>
+          </select>
+        </label>
+        <label>배율 사용 Alz 한도
+          <input type="number" id="alzCap" value="80000" min="0" step="10000">
+        </label>
+        <button id="runBtn" class="active">추천 경로 계산</button>
+      </div>
+      <div class="proto-grid">
+        <div class="list-card">
+          <h3 style="margin-top:0">추천 콘텐츠 진행 순서</h3>
+          <div id="routeList"></div>
+        </div>
+        <div class="list-card">
+          <h3 style="margin-top:0">예상 결과 요약</h3>
+          <div class="summary-grid">
+            <div class="summary-box"><b>예상 획득 Alz</b><span id="sumAlz">0</span></div>
+            <div class="summary-box"><b>예상 소비 Alz</b><span id="sumCost">0</span></div>
+            <div class="summary-box"><b>예상 경험치</b><span id="sumExp">0%</span></div>
+            <div class="summary-box"><b>특수 보상</b><span id="sumSpecial">-</span></div>
+          </div>
+          <div class="callout"><div><strong>성장 리포트 연계</strong><br>자동 진행이 끝나면 <span class="highlight">실제 획득값과 실패 로그</span>를 함께 제공해 다음 루틴 개선에 활용한다.</div><div class="tag">개선안</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s11">
+    <div class="section-kicker">11 / EXCEPTION & QA</div>
+    <h2>예외 처리 및 QA</h2>
+    <div class="tablewrap"><table>
+      <tr><th>테스트 항목</th><th>목적</th><th>예상 결과</th></tr>
+      <tr><td>인벤토리 가득 참</td><td>중단 조건 검증</td><td>자동화 중단 또는 대체 콘텐츠 전환</td></tr>
+      <tr><td>무게 150% 초과</td><td>공식 제한 재현</td><td>사냥 또는 던전 진행 제한</td></tr>
+      <tr><td>반복 사망</td><td>대체 경로 규칙 검증</td><td>낮은 단계 사냥터로 이동 또는 중단</td></tr>
+      <tr><td>배율 사용 한도 초과</td><td>Alz 캡 처리</td><td>추가 배율 중단 후 일반 진행</td></tr>
+      <tr><td>도감 우선 목표 선택</td><td>목표별 추천 검증</td><td>장비 획득 중심 루트가 우선 제안됨</td></tr>
+      <tr><td>경험치 우선 목표 선택</td><td>추천 차별화 검증</td><td>경험치 효율 높은 루트 제안</td></tr>
+      <tr><td>결과 리포트 수치 비교</td><td>로그 정확성 검증</td><td>획득/소비/실패 수치가 일치</td></tr>
+      <tr><td>네트워크 일시 중단</td><td>안전성 검증</td><td>세션 복구 또는 안전 종료</td></tr>
+    </table></div>
+    <h3>예외 처리 원칙</h3>
+    <ul class="checklist">
+      <li>자동화는 유저의 수동 개입을 줄이는 방향이어야 하므로, 가능한 한 <strong>즉시 종료보다 대체 행동</strong>을 우선한다.</li>
+      <li>결과 리포트는 성공 수치뿐 아니라 실패 사유까지 표시해 유저가 원인을 이해할 수 있게 한다.</li>
+      <li>경제에 영향을 줄 수 있는 추천 로직은 보상량 자체를 변경하지 않고 <strong>선택 보조와 결과 인식</strong>에 집중한다.</li>
+    </ul>
+  </section>
+
+  <section id="s12">
+    <div class="section-kicker">12 / CONCLUSION</div>
+    <h2>결론 및 검증 계획</h2>
+    <div class="conclusion">
+      <div class="label">FINAL CONCLUSION</div>
+      <h3>피로로의 서포트는 <span>반복 플레이를 자동화하는 좋은 시스템</span>이지만,<br>다음 단계는 <span>성장 계획과 결과 인식의 강화</span>다.</h3>
+      <p>현재 시스템은 카발 RED의 타깃 유저층과 장르 특성에 잘 맞는 편의성 장치다. 다만 자동화가 충분히 편리해질수록, 유저는 “무엇을 자동화할지”와 “자동화로 얼마나 성장했는지”를 더 명확하게 알고 싶어진다. 따라서 본 문서는 단순 기능 추가보다 <strong>목표 기반 플래너, 성장 리포트, 예외 상황 대체 경로</strong>를 핵심 개선 방향으로 제안한다.</p>
+      <ul>
+        <li><strong>설계 의도 유지:</strong> 반복 피로도 완화, 시간 부족 유저 지원, 경제 싱크 유지</li>
+        <li><strong>개선 초점:</strong> 선택 보조, 자동화 품질 향상, 성장 체감 강화</li>
+        <li><strong>검증 지표:</strong> 자동화 사용률, 콘텐츠 소화량, 리포트 확인률, D7 잔존율, Alz 소모량 변화</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="section-kicker">13 / SOURCES</div>
+    <h2>출처 및 참고 자료</h2>
+    <div class="tablewrap"><table>
+      <tr><th>ID</th><th>출처</th><th>활용 내용</th></tr>
+      <tr><td>S1</td><td>카발 RED 공식 포럼 · 피로로의 서포트 안내</td><td>기본 기능, 자동 진행 범위, 배율 구조</td></tr>
+      <tr><td>S2</td><td>카발 RED 공식 패치노트 · 2026.11.10</td><td>던전·어비스 자동 진행 순서 개선</td></tr>
+      <tr><td>S3</td><td>카발 RED 공식 패치노트 · 2026.11.24</td><td>오프라인 모드 및 성장 편의성 연계 맥락</td></tr>
+      <tr><td>S4</td><td>직접 플레이 관찰</td><td>초반 단계 자동 이동·자동 사냥 UX 인상</td></tr>
+      <tr><td>S5</td><td>기획적 추론 및 개인 설계</td><td>설계 의도, 개선안, 프로토타입, 데이터 구조</td></tr>
+    </table></div>
+    <p class="small">본 문서는 비공식 개인 포트폴리오이며, 일부 세부 규칙과 수치는 공식 자료를 바탕으로 재구성한 추정 또는 가상 예시다. 개선안 프로토타입 수치는 실제 게임 데이터가 아니다.</p>
+  </section>
+</main>
+
+<footer>© 2026 CHOI MIN · CABAL RED Reverse Design Series / 02 · 피로로의 서포트 시스템 역기획서</footer>
+
+<script>
+const navLinks=[...document.querySelectorAll('#sideNav a')];
+const sections=[...document.querySelectorAll('header.hero, main section')];
+const map=new Map(navLinks.map(a=>[a.getAttribute('href').slice(1),a]));
+const activate=id=>{navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));};
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){activate(entry.target.id||'top');}})},{rootMargin:'-20% 0px -60% 0px',threshold:.01});
+sections.forEach(s=>observer.observe(s));
+activate('top');
+
+const data={
+  alz:{special:'Alz + 장비 판매 재화',routes:[
+    {title:'1인 던전 배율 클리어',tag:'배율 사용',gain:240000,cost:40000,exp:4,why:'짧은 시간 대비 안정적인 Alz 회수'},
+    {title:'어비스 자동 진행',tag:'재료 겸 수익',gain:190000,cost:20000,exp:3,why:'재화와 일부 재료 동시 확보'},
+    {title:'지정 위치 사냥',tag:'잔여 시간 활용',gain:130000,cost:0,exp:2,why:'순수익 보충'}]},
+  exp:{special:'경험치 + 성장 재료',routes:[
+    {title:'경험치 효율 사냥터 자동 사냥',tag:'주 루프',gain:110000,cost:0,exp:8,why:'시간당 경험치 효율 우선'},
+    {title:'1인 던전 진행',tag:'보조 콘텐츠',gain:90000,cost:10000,exp:4,why:'반복 사냥의 단조로움 보완'},
+    {title:'어비스 마무리',tag:'잔여 시간',gain:80000,cost:10000,exp:3,why:'재료까지 함께 확보'}]},
+  material:{special:'강화 재료 + 포스 광석',routes:[
+    {title:'재료 중심 던전 우선',tag:'핵심 재화',gain:95000,cost:30000,exp:3,why:'강화용 재료 수급 우선'},
+    {title:'어비스 자동 진행',tag:'전용 재료',gain:85000,cost:20000,exp:2,why:'필요 재료 다변화'},
+    {title:'사냥터 자동 사냥',tag:'기본 보충',gain:120000,cost:0,exp:2,why:'추가 Alz 및 장비 획득'}]},
+  codex:{special:'도감용 장비 + 유물 재료',routes:[
+    {title:'장비 드롭 중심 사냥터',tag:'도감 우선',gain:100000,cost:0,exp:3,why:'등록 가능한 장비 확보'},
+    {title:'1인 던전 반복',tag:'드롭 보조',gain:120000,cost:20000,exp:3,why:'장비/재료 병행'},
+    {title:'인벤 정리 후 유물/도감 연결',tag:'연계 루프',gain:60000,cost:0,exp:1,why:'획득 장비의 후속 처리'}]}
+};
+function calc(){
+  const goal=document.getElementById('goalSelect').value;
+  const time=Number(document.getElementById('timeSelect').value);
+  const cap=Number(document.getElementById('alzCap').value||0);
+  const base=data[goal];
+  const scale=time/120;
+  const list=document.getElementById('routeList');
+  list.innerHTML='';
+  let gain=0,cost=0,exp=0;
+  base.routes.forEach((r,i)=>{
+    const rg=Math.round(r.gain*scale), rc=Math.round(r.cost*scale), re=Math.round(r.exp*scale);
+    gain+=rg; cost+=rc; exp+=re;
+    const div=document.createElement('div');
+    div.className='route-item';
+    div.innerHTML=`<strong>${i+1}. ${r.title}</strong><span class="badge">${r.tag}</span><div class="small" style="margin-top:8px;color:#d7dde7">${r.why}</div><div class="small" style="margin-top:6px">예상 획득 Alz ${rg.toLocaleString()} / 소비 Alz ${rc.toLocaleString()} / 경험치 +${re}%</div>`;
+    list.appendChild(div);
+  });
+  if(cost>cap){
+    const warn=document.createElement('div');
+    warn.className='route-item';
+    warn.style.borderColor='#7d323b';
+    warn.innerHTML=`<strong>배율 사용 한도 초과 경고</strong><div class="small" style="margin-top:6px">설정한 Alz 한도(${cap.toLocaleString()})를 넘기므로 일부 배율 사용을 일반 진행으로 전환하는 보정이 필요합니다.</div>`;
+    list.appendChild(warn);
+  }
+  document.getElementById('sumAlz').textContent=gain.toLocaleString();
+  document.getElementById('sumCost').textContent=cost.toLocaleString();
+  document.getElementById('sumExp').textContent='+'+exp+'%';
+  document.getElementById('sumSpecial').textContent=base.special;
+}
+['goalSelect','timeSelect','alzCap'].forEach(id=>document.getElementById(id).addEventListener('change',calc));
+document.getElementById('runBtn').addEventListener('click',calc);
+calc();
+</script>
+</body></html>
